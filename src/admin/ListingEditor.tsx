@@ -72,7 +72,7 @@ export default function ListingEditor() {
       if (error || !data) {
         setError("Listing not found.");
       } else {
-        setForm(data);
+        setForm({ ...data, photo_urls: Array.isArray(data.photo_urls) && data.photo_urls.length ? data.photo_urls : data.photo_url ? [data.photo_url] : [] });
       }
       setLoading(false);
     })();
@@ -329,7 +329,7 @@ export default function ListingEditor() {
         <div className="flex gap-3">
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || uploading}
             className="flex items-center gap-2 rounded-full bg-primary-600 px-8 py-3 text-sm font-bold text-white transition hover:bg-primary-700 disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
