@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-50: #eef5ff;
+  --color-primary-100: #d9e8ff;
+  --color-primary-200: #bcd5ff;
+  --color-primary-300: #8db9ff;
+  --color-primary-400: #5992fb;
+  --color-primary-500: #356ef3;
+  --color-primary-600: #1a4fd8;
+  --color-primary-700: #163eae;
+  --color-primary-800: #17358a;
+  --color-primary-900: #172e6e;
+
+  --color-accent-400: #22c55e;
+  --color-accent-500: #16a34a;
+  --color-accent-600: #15803d;
+
+  --color-neutral-50: #f8fafb;
+  --color-neutral-100: #eef1f3;
+  --color-neutral-200: #dde2e6;
+  --color-neutral-300: #c3ccd3;
+  --color-neutral-400: #8fa0ac;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-neutral-800);
+  background: var(--color-neutral-50);
+  line-height: 1.5;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+
+.map-price-marker {
+  background: var(--color-neutral-800);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.map-price-marker-active {
+  background: var(--color-primary-600);
+  transform: scale(1.1);
+}
+
+input[type="range"] {
+  accent-color: var(--color-primary-600);
+}
