@@ -49,7 +49,7 @@ export default function AgentsPage() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <h1 className="text-3xl font-extrabold text-neutral-900">Find an agent</h1>
         <p className="mt-1 max-w-2xl text-neutral-500">
-          Work with a HomeSeek agent who knows your market. Every agent below is a
+          Work with a Zillow agent who knows your market. Every agent below is a
           fictional demo profile.
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

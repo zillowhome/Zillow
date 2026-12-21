@@ -75,7 +75,7 @@ export default function LoginPage() {
           </Link>
         </p>
         <p className="mt-2 text-center text-sm text-neutral-500">
-          New to HomeSeek?{" "}
+          New to Zillow?{" "}
           <Link to="/register" className="font-semibold text-primary-600 hover:text-primary-700">
             Create an account
           </Link>

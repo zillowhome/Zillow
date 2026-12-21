@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-8 text-sm text-neutral-500 sm:flex-row sm:justify-between sm:px-6">
         <p className="flex items-center gap-2">
           <MapPin className="h-4 w-4 text-primary-600" />
-          HomeSeek — find a place you'll love
+          Zillow — find a place you'll love
         </p>
         <nav className="flex items-center gap-4">
           <Link to="/" className="transition hover:text-neutral-800">

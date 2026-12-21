@@ -35,7 +35,7 @@ export default function ContactPage() {
         <div className="mt-8 grid gap-8 lg:grid-cols-5">
           <div className="space-y-4 lg:col-span-2">
             {[
-              { icon: Mail, title: "Email", text: "hello@homeseek.example" },
+              { icon: Mail, title: "Email", text: "hello@zillow.example" },
               { icon: MessageSquare, title: "Chat", text: "Use the Chat with Admin button on any listing for the fastest response." },
               { icon: MapPin, title: "Coverage", text: "New York, California, Florida, Texas, Illinois, Georgia, and Arizona (demo data)." },
             ].map(({ icon: Icon, title, text }) => (

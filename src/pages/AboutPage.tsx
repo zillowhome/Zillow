@@ -7,7 +7,7 @@ export default function AboutPage() {
     <div className="min-h-[calc(100vh-4rem)]">
       <section className="bg-primary-700 py-16 text-white">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <h1 className="text-4xl font-extrabold">About HomeSeek</h1>
+          <h1 className="text-4xl font-extrabold">About Zillow</h1>
           <p className="mx-auto mt-3 max-w-2xl text-primary-100">
             We're building a simpler way to find, buy, and rent homes — with honest
             data, clear photos, and tools that answer your questions before you have

@@ -72,7 +72,7 @@ export default function AccountSettingsPage() {
       <div className="rounded-2xl border border-neutral-200 bg-white p-6">
         <h2 className="text-lg font-bold text-neutral-900">Session</h2>
         <p className="mt-1 text-sm text-neutral-500">
-          Sign out of HomeSeek on this device.
+          Sign out of Zillow on this device.
         </p>
         <button
           onClick={async () => {
