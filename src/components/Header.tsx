@@ -78,7 +78,7 @@ export default function Header() {
           <Link to="/" className="flex items-center gap-2">
             <MapPin className="h-7 w-7 text-primary-600" strokeWidth={2.4} />
             <span className="text-xl font-extrabold tracking-tight text-neutral-900">
-              Home<span className="text-primary-600">Seek</span>
+              Zillow <span className="text-primary-600">Mobile Homes</span>
             </span>
           </Link>
 
