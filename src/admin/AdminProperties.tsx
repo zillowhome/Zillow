@@ -13,6 +13,7 @@ export default function AdminProperties() {
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<Listing | null>(null);
   const [busy, setBusy] = useState(false);
+  const [previewPhoto, setPreviewPhoto] = useState<string | null>(null);
 
   const load = async () => {
     const { data, error } = await supabase
@@ -100,11 +101,25 @@ export default function AdminProperties() {
               {filtered.map((l) => (
                 <tr key={l.id} className="border-b border-neutral-100 last:border-0">
                   <td className="px-4 py-3">
-                    <p className="font-semibold text-neutral-900">{l.address}</p>
-                    <p className="text-xs text-neutral-500">
-                      {l.city}, {l.state} · {l.property_type}
-                    </p>
-                  </td>
+  {(() => {
+    const photo = l.photo_url || (l as Listing & { photo_urls?: string[] }).photo_urls?.[0];
+    return (
+      <div className="flex items-center gap-3">
+        {photo ? (
+          <button type="button" onClick={() => setPreviewPhoto(photo)} className="shrink-0 overflow-hidden rounded-lg">
+            <img src={photo} alt={l.address} className="h-16 w-20 object-cover" />
+          </button>
+        ) : (
+          <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-xs text-neutral-400">No photo</div>
+        )}
+        <div>
+          <p className="font-semibold text-neutral-900">{l.address}</p>
+          <p className="text-xs text-neutral-500">{l.city}, {l.state} · {l.property_type}</p>
+        </div>
+      </div>
+    );
+  })()}
+</td>
                   <td className="px-4 py-3 font-semibold">
                     {formatFullPrice(l.price)}
                     {l.status === "for_rent" && <span className="text-xs text-neutral-400">/mo</span>}
@@ -174,7 +189,14 @@ export default function AdminProperties() {
         </div>
       )}
 
-      {deleting && (
+      {previewPhoto && (
+  <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4" onClick={() => setPreviewPhoto(null)}>
+    <button type="button" onClick={() => setPreviewPhoto(null)} className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 text-sm font-bold text-neutral-900">Close</button>
+    <img src={previewPhoto} alt="Full property preview" onClick={(e) => e.stopPropagation()} className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl" />
+  </div>
+)}
+
+{deleting && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-neutral-900/50" onClick={() => setDeleting(null)} />
           <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
