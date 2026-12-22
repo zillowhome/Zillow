@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { Heart, LogOut, Search, User } from "lucide-react";
+import { Heart, LogOut, MessageSquare, Search, User } from "lucide-react";
 import Footer from "../components/Footer";
 import { useAuth } from "../auth/AuthContext";
 import { useEffect } from "react";
@@ -7,6 +7,7 @@ import { useEffect } from "react";
 const links = [
   { to: "/account", label: "Overview", icon: User, end: true },
   { to: "/account/saved-homes", label: "Saved homes", icon: Heart },
+  { to: "/account/chats", label: "Chats", icon: MessageSquare },
   { to: "/account/settings", label: "Settings", icon: LogOut },
 ];
 

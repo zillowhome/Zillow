@@ -22,6 +22,7 @@ import RegisterPage from "./pages/RegisterPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import AccountLayout, { AccountOverview } from "./account/AccountLayout";
 import SavedHomesPage from "./account/SavedHomesPage";
+import ChatsPage from "./account/ChatsPage";
 import AccountSettingsPage from "./account/AccountSettingsPage";
 import AdminLayout from "./admin/AdminLayout";
 import AdminShell from "./admin/AdminShell";
@@ -61,6 +62,7 @@ export default function App() {
                 <Route path="/account" element={<AccountLayout />}>
                   <Route index element={<AccountOverview />} />
                   <Route path="saved-homes" element={<SavedHomesPage />} />
+                  <Route path="chats" element={<ChatsPage />} />
                   <Route path="settings" element={<AccountSettingsPage />} />
                 </Route>
                 <Route path="/admin" element={<AdminLayout />}>

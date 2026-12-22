@@ -16,7 +16,7 @@ function getGuestToken(): string {
 }
 
 export default function ChatWithAdmin({ listing }: { listing: Listing }) {
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const [open, setOpen] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [messages, setMessages] = useState<{ sender: string; body: string; created_at: string }[]>(
@@ -42,6 +42,7 @@ export default function ChatWithAdmin({ listing }: { listing: Listing }) {
         "Content-Type": "application/json",
         apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
         "x-guest-token": token,
+        ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
       },
     });
   };

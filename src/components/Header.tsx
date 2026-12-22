@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   LogOut,
   MapPin,
+  MessageSquare,
   Menu,
   Percent,
   Search,
@@ -123,7 +124,13 @@ export default function Header() {
                 </span>
               )}
             </NavLink>
-            {profile ? (
+              {profile?.role === "customer" && (
+                <NavLink to="/account/chats" className={linkClass}>
+                  <MessageSquare className="h-4 w-4" />
+                  Chats
+                </NavLink>
+              )}
+              {profile ? (
               <div className="relative" ref={userMenuRef}>
                 <button
                   onClick={() => setUserMenuOpen((v) => !v)}
@@ -254,8 +261,18 @@ export default function Header() {
                   </span>
                 )}
               </NavLink>
-              <NavLink
-                to="/affordability"
+              {profile?.role === "customer" && (
+                <NavLink
+                  to="/account/chats"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100"
+                >
+                  <MessageSquare className="h-5 w-5 text-neutral-400" />
+                  Chats
+                  <ChevronRight className="ml-auto h-4 w-4 text-neutral-300" />
+                </NavLink>
+              )}
+              <NavLink to="/affordability"
                 onClick={() => setMenuOpen(false)}
                 className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100"
               >
